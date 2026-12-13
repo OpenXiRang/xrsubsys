@@ -1,0 +1,54 @@
+name: xrsubsys
+version: 0.1.0
+spec: '2.0'
+layer: L5
+mode: waist
+identity:
+  slug: xrsubsys-openxirang
+  display_name: Platform Peripheral & IRQ Subsystem
+  summary: Reusable L5 neutral-waist subsystem bundling aclint, uart, timer, and gpio
+    for SoC integration.
+  category: subsystem
+  maturity: simulated
+bus: neutral
+instances:
+- name: clint0
+  of: aclint
+  with:
+    harts: 1
+    ssip: false
+  addr: 0
+- name: gpio0
+  of: gpio
+  with:
+    numPins: 16
+    irq: true
+    bidir: true
+  addr: 65536
+- name: uart0
+  of: uart
+  with:
+    fifoDepth: 8
+    parity: true
+    flowctrl: false
+  addr: 131072
+- name: timer0
+  of: timer
+  with:
+    channels: 4
+    capture: true
+  addr: 196608
+deps:
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  aclint: ^0.1
+  gpio: ^0.2
+  uart: ^0.1
+  timer: ^0.1
+dev_deps:
+  amba: ^0.1
+test:
+  axes:
+  - uart0.fifoDepth
+  - gpio0.numPins
