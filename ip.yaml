@@ -9,7 +9,7 @@ identity:
   summary: Reusable L5 neutral-waist subsystem bundling aclint, uart, timer, and gpio
     for SoC integration.
   category: subsystem
-  maturity: simulated
+  maturity: formal
 bus: neutral
 instances:
 - name: clint0
