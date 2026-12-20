@@ -59,3 +59,21 @@ sched:
       req_to_rsp: false
       rdy_to_req: false
       rsp_to_req: false
+params:
+  busTimeout:
+    type: int
+    range: [16, 4096]
+    default: 256
+    desc: Hung-slave timeout threshold in cycles
+features:
+  coherent:
+    type: bool
+    default: false
+    desc: Enable coherent L2 hub attachment
+  iommuEn:
+    type: bool
+    default: false
+    desc: Enable DMA IOMMU translation path
+constraints:
+- expr: busTimeout >= 16 and busTimeout <= 4096
+  msg: busTimeout must stay within [16, 4096] cycles
