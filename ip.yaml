@@ -83,3 +83,8 @@ features:
 constraints:
 - expr: busTimeout >= 16 and busTimeout <= 4096
   msg: busTimeout must stay within [16, 4096] cycles
+exports:
+- clint0.pins
+- gpio0.pins
+- timer0.pins
+- uart0.pins

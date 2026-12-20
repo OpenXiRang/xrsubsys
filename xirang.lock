@@ -54,4 +54,4 @@ packages:
   kind: ip
   source:
     path: xrsubsys
-  digest: sha256:bf496413f17c335d87431f91740b64ee
+  digest: sha256:5901880bdcf80b2de0af65993c28628d
