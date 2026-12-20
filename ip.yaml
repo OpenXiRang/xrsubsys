@@ -52,6 +52,10 @@ test:
   axes:
   - uart0.fifoDepth
   - gpio0.numPins
+  noarea:
+  - busTimeout
+  - coherent
+  - iommuEn
 sched:
   sigma:
     ctrl:
@@ -62,7 +66,9 @@ sched:
 params:
   busTimeout:
     type: int
-    range: [16, 4096]
+    range:
+    - 16
+    - 4096
     default: 256
     desc: Hung-slave timeout threshold in cycles
 features:
